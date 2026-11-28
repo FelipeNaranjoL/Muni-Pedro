@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Permiso de circulación, salud CESFAM, FONDEVE, OMIL, transparencia y ordenanzas de la Municipalidad de El Monte." />
+  <title>Trámites y Servicios — Municipalidad de El Monte</title>
+
+  <!-- Google Fonts: Baloo 2 y Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS + Configuración de Marca -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/config.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <!-- Estilos Personalizados -->
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body data-page="tramites" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
+
+  <!-- Header, footer, modal y reproductor los inyecta /assets/js/layout.js -->
+  <main class="pt-32">
+
+    <section id="tramites" data-tour-step="1" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block bg-blue-50 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">Gestión Municipal Ágil</span>
+            <h1 class="font-baloo text-3xl sm:text-4xl lg:text-5xl font-extrabold text-patria-blue">Trámites y Servicios en Línea</h1>
+            <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+              Simplificamos la navegación municipal. Selecciona una categoría o haz clic en el servicio que necesitas para
+              conocer requisitos y gestionar en línea.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="tramite-filters" role="group" aria-label="Filtrar trámites por categoría">
+            <button type="button" data-filter="todos" class="filter-btn active bg-patria-blue text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition cursor-pointer">Todos (6)</button>
+            <button type="button" data-filter="transito" class="filter-btn bg-slate-100 hover:bg-blue-50 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition cursor-pointer">Tránsito y Patentes</button>
+            <button type="button" data-filter="social" class="filter-btn bg-slate-100 hover:bg-blue-50 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition cursor-pointer">Salud y Social</button>
+            <button type="button" data-filter="institucional" class="filter-btn bg-slate-100 hover:bg-blue-50 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition cursor-pointer">Transparencia y Ordenanzas</button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="tramites-grid">
+          <article data-category="transito"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-car-side" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-patria-lightyellow px-3 py-1 rounded-full">Tránsito</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">Permiso de Circulación y Licencias</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Paga tu Permiso de Circulación online, agenda hora para obtención o renovación de Licencia de Conducir y consulta multas.</p>
+            </div>
+            <button type="button" data-tramite="permiso"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Iniciar Trámite</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+          <article data-category="social"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-hospital-user" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-blue-50 px-3 py-1 rounded-full">Salud Comunal</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">Salud y Portal Paciente CESFAM</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Accede al Portal Paciente de El Monte, solicitud de horas médicas, vacunación, Farmacia Comunal y operativos en terreno.</p>
+            </div>
+            <button type="button" data-tramite="salud"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Ingresar a Salud</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+          <article data-category="social"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-blue-50 px-3 py-1 rounded-full">DIDECO</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">FONDEVE y Ayudas Sociales</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Postulación al Fondo de Desarrollo Vecinal (FONDEVE), Registro Social de Hogares, subsidios y Oficina Local de la Niñez.</p>
+            </div>
+            <button type="button" data-tramite="fondeve"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Ver Bases y Postular</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+          <article data-category="social"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-patria-lightyellow px-3 py-1 rounded-full">Fomento y Empleo</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">OMIL y Emprendimiento Local</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Bolsa laboral comunal, inscripción para Ferias Laborales, capacitaciones SENCE y apoyo a pymes y artesanos montinos.</p>
+            </div>
+            <button type="button" data-tramite="omil"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Ofertas y Cursos</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+          <article data-category="institucional"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-blue-50 px-3 py-1 rounded-full">Ley 20.285</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">Transparencia Activa y Solicitudes</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Acceso directo a Transparencia Activa, Transparencia Histórica, Solicitud de Información Pública y Concursos Públicos.</p>
+            </div>
+            <button type="button" data-tramite="transparencia"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Portal Transparencia</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+          <article data-category="institucional"
+            class="tramite-card group bg-white border border-slate-200/90 hover:border-patria-blue rounded-3xl p-6 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue group-hover:bg-patria-blue group-hover:text-patria-yellow flex items-center justify-center text-2xl transition">
+                  <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-bold text-patria-blue bg-blue-50 px-3 py-1 rounded-full">Normativa Local</span>
+              </div>
+              <h3 class="font-baloo text-2xl font-bold text-slate-900 group-hover:text-patria-blue transition">Ordenanzas, Cementerio y Ambiente</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">Consulta Ordenanzas Municipales, gestión del Cementerio Municipal, Plan de Acción Climática y tenencia responsable.</p>
+            </div>
+            <button type="button" data-tramite="ordenanzas"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-patria-blue text-patria-blue group-hover:text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <span>Revisar Documentos</span>
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/data.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+
+</html>

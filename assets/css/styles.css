@@ -17,6 +17,15 @@ h4,
   clip-path: ellipse(65% 100% at 50% 100%);
 }
 
+/* Header fijo: evita que tape títulos al saltar a una sección o durante el recorrido */
+html {
+  scroll-padding-top: 8rem;
+}
+
+[data-tour-step] {
+  scroll-margin-top: 8rem;
+}
+
 /* Resaltado visual durante el Modo Recorrido en Video */
 .tour-highlight {
   outline: 4px solid #ffd500;

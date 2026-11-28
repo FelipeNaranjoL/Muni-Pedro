@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Noticias, operativos y agenda comunal de la Municipalidad de El Monte." />
+  <title>Noticias — Municipalidad de El Monte</title>
+
+  <!-- Google Fonts: Baloo 2 y Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS + Configuración de Marca -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/config.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <!-- Estilos Personalizados -->
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body data-page="noticias" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
+
+  <!-- Header, footer, modal y reproductor los inyecta /assets/js/layout.js -->
+  <main class="pt-32">
+
+    <section id="noticias" data-tour-step="3" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-block bg-patria-lightyellow text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">Actualidad y Comunidad</span>
+            <h1 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Noticias y Operativos en Terreno</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Información clara, jerarquizada y cercana para los vecinos y vecinas de El Monte.</p>
+          </div>
+          <a href="/contacto" class="inline-flex items-center gap-2 text-patria-blue font-bold text-sm hover:underline">
+            <span>Suscribirse al boletín vecinal</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Plaza.jpg" alt="Operativo Muni en tu Barrio" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">En Terreno</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
+                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">"Muni en tu Barrio" llega a Villas Aguas Claras y Las Camelias</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Atención social, registro de hogares, orientación jurídica y servicios veterinarios directos en tu sector.</p>
+              </div>
+              <button type="button" data-tramite="fondeve" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
+                Ver horarios del operativo <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Museo.jpg" alt="Postulaciones FONDEVE" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-patria-yellow text-patria-blue text-[11px] font-extrabold px-3 py-1 rounded-full">Fondos Concursables</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
+                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Abiertas postulaciones al Fondo de Desarrollo Vecinal (FONDEVE)</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Organizaciones comunitarias y juntas de vecinos ya pueden descargar las bases y presentar sus proyectos.</p>
+              </div>
+              <button type="button" data-tramite="fondeve" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
+                Descargar bases aquí <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Plaza.jpg" alt="Adopción responsable de mascotas" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">Medio Ambiente</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
+                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Jornada de Adopción Responsable y Vacunación en Plaza Independencia</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Perritos rescatados buscan un hogar definitivo. Incluye implantación de microchip y control sanitario gratuito.</p>
+              </div>
+              <button type="button" data-tramite="ordenanzas" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
+                Conocer requisitos de adopción <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Iglesia.jpg" alt="Portal Paciente CESFAM El Monte" loading="lazy" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">Salud Digital</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
+                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Conoce el nuevo Portal Paciente del CESFAM El Monte</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Revisa tus recetas, exámenes y próximas citaciones desde tu teléfono móvil sin hacer filas presenciales.</p>
+              </div>
+              <button type="button" data-tramite="salud" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
+                Acceder con ClaveÚnica <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram -->
+    <section id="instagram" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 bg-blue-100 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i> En vivo
+            </span>
+            <h2 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Lo último en Instagram</h2>
+          </div>
+          <a href="https://www.instagram.com/muni_elmonte/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-patria-blue hover:bg-patria-darkblue text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
+            Seguir a @muni_elmonte <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+        <!-- Pega aquí el código del widget de Instagram (o el contenedor de tu feed propio) -->
+        <div id="instagram-feed" class="min-h-[300px]"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/data.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+
+</html>

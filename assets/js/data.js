@@ -69,8 +69,7 @@ window.PORTAL_DATA = {
             subtitle: 'MEMORIA URBANA Y VIDA BARRIAL',
             desc: 'Corazón histórico y punto de encuentro cotidiano donde los estudiantes reconocen la organización del espacio público, el legado cívico y la dinámica social que articula la vida comunitaria de El Monte.',
             edu: 'Historia, Geografía y Ciencias Sociales: espacio público, participación ciudadana, memoria local y transformación del entorno urbano',
-            img: 'assets/img/hitos/Plaza.jpg'
-
+            img: '/assets/img/hitos/Plaza.jpg'
         },
         {
             badge: 'Parada 02 • Patrimonio Colonial',
@@ -78,7 +77,7 @@ window.PORTAL_DATA = {
             subtitle: 'Monumento Histórico y Símbolo de El Monte',
             desc: 'Construcción colonial emblemática que ha acompañado el desarrollo de la comuna desde sus orígenes. Su torre campanario es el ícono central de nuestra nueva identidad visual y punto de encuentro de tradiciones montinas.',
             edu: 'Arquitectura colonial chilena, vida cotidiana en el valle central y conservación del patrimonio material.',
-            img: 'assets/img/hitos/Iglesia.jpg'
+            img: '/assets/img/hitos/Iglesia.jpg'
         },
         {
             badge: 'Parada 03 • Memoria Viva',
@@ -86,7 +85,7 @@ window.PORTAL_DATA = {
             subtitle: 'Archivo Histórico, Objetos y Relatos Locales',
             desc: 'Un recorrido por vitrinas, documentos antiguos, fotografías y objetos que resguardan la historia de nuestra gente. Cada pieza cuenta una historia que conecta el pasado rural e independentista con el presente.',
             edu: 'Análisis de fuentes históricas primarias, memoria local e investigación escolar en terreno.',
-            img: 'assets/img/hitos/Museo.jpg'
+            img: '/assets/img/hitos/Museo.jpg'
         },
         {
             badge: 'Parada 04 • Inicio de Ruta',
@@ -94,37 +93,42 @@ window.PORTAL_DATA = {
             subtitle: 'Legado de Javiera y José Miguel Carrera',
             desc: 'Hogar histórico de la familia protagonista de la Independencia de Chile. Aquí Javiera Carrera y sus hermanos gestaron hitos clave de la Patria Vieja. Un espacio vivo donde los estudiantes comprenden el nacimiento de nuestra identidad republicana.',
             edu: 'Proceso de Independencia de Chile, rol de las mujeres en la historia (Javiera Carrera) y patrimonio arquitectónico rural.',
-            img: 'assets/img/hitos/Casa_carreras.jpg'
+            img: '/assets/img/hitos/Casa_carreras.jpg'
         }
     ],
 
     tourScenes: [
         {
             sectionId: 'inicio',
+            url: '/',
             label: 'Escena 1/5: Identidad',
             subtitle: '“¡Hola vecinos y profes! Bienvenidos al nuevo portal digital de El Monte, renovado con la identidad ‘Donde nace la patria’.”',
             duration: 9
         },
         {
             sectionId: 'tramites',
+            url: '/tramites',
             label: 'Escena 2/5: Trámites',
             subtitle: '“Eliminamos la saturación visual: ahora los trámites de Permiso de Circulación, Salud CESFAM y FONDEVE están ordenados en un clic.”',
             duration: 9
         },
         {
             sectionId: 'ruta-patria',
+            url: '/ruta-patria',
             label: 'Escena 3/5: Ruta de la Patria',
             subtitle: '“¡(Re)Vive la Patria! Explora nuestro mapa patrimonial con la Casa de los Carrera, la Iglesia San Francisco y salidas pedagógicas.”',
             duration: 10
         },
         {
             sectionId: 'noticias',
+            url: '/noticias',
             label: 'Escena 4/5: Actualidad',
             subtitle: '“Noticias comunales claras y unificadas: operativos Muni en tu Barrio, fondos vecinales y salud digital.”',
             duration: 8
         },
         {
             sectionId: 'contacto',
+            url: '/contacto',
             label: 'Escena 5/5: Contacto y OIRS',
             subtitle: '“Y en el nuevo apartado de Contacto Ciudadano puedes escribirnos directamente, agendar tours o llamar a emergencias 24/7.”',
             duration: 9

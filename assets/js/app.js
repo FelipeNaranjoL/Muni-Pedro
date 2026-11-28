@@ -3,7 +3,8 @@
   if (!TRAMITES_DATA || !HITOS_DATA || !TOUR_SCENES) return;
 
   const TOTAL_TOUR_SECONDS = TOUR_SCENES.reduce((acc, scene) => acc + scene.duration, 0);
-  const DEFAULT_HITO_FALLBACK = 'assets/img/hitos/placeholder-hito.svg';
+  const DEFAULT_HITO_FALLBACK = '/assets/img/hitos/placeholder-hito.svg';
+  const TOUR_KEY = 'portalTour';
 
   const state = {
     currentHito: 0,
@@ -12,6 +13,13 @@
     tourElapsed: 0,
     tourPaused: false,
     lastSceneIndex: -1
+  };
+
+  // Ruta actual normalizada: "/", "/tramites", "/noticias"...
+  const currentPath = () => {
+    let p = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+    if (p.length > 1) p = p.replace(/\/$/, '');
+    return p || '/';
   };
 
   function setBodyScrollLocked(locked) {
@@ -64,6 +72,7 @@
 
   function closeTramiteModal() {
     const modal = document.getElementById('tramite-modal');
+    if (!modal) return;
     if (!modal.classList.contains('hidden')) {
       modal.classList.add('hidden');
       setBodyScrollLocked(false);
@@ -71,6 +80,9 @@
   }
 
   function selectHito(index) {
+    // Solo existe en /ruta-patria
+    if (!document.getElementById('hito-title')) return;
+
     const safeIndex = ((index % HITOS_DATA.length) + HITOS_DATA.length) % HITOS_DATA.length;
     state.currentHito = safeIndex;
     const h = HITOS_DATA[safeIndex];
@@ -119,6 +131,7 @@
     if (!imageSrc) return;
     const popup = document.getElementById('image-popup');
     const image = document.getElementById('image-popup-content');
+    if (!popup || !image) return;
     image.src = imageSrc;
     popup.classList.remove('hidden');
     popup.classList.add('flex');
@@ -127,6 +140,7 @@
 
   function closeImagePopup() {
     const popup = document.getElementById('image-popup');
+    if (!popup) return;
     if (!popup.classList.contains('hidden')) {
       popup.classList.add('hidden');
       popup.classList.remove('flex');
@@ -176,6 +190,15 @@
       state.tourTimeouts = [];
 
       const scene = TOUR_SCENES[activeIdx];
+
+      // La escena vive en otra página: guardar estado y navegar
+      if (scene.url && scene.url !== currentPath()) {
+        sessionStorage.setItem(TOUR_KEY, JSON.stringify({ elapsed: state.tourElapsed, paused: state.tourPaused }));
+        clearTourTimers();
+        location.href = scene.url;
+        return;
+      }
+
       document.getElementById('tour-subtitle').textContent = scene.subtitle;
       document.getElementById('tour-step-label').textContent = scene.label;
 
@@ -193,11 +216,22 @@
     }
   }
 
-  function startVideoTour() {
+  function startVideoTour(fromElapsed, paused = false) {
     clearTourTimers();
     document.getElementById('video-tour-player').classList.remove('hidden');
-    state.tourElapsed = 0;
-    state.tourPaused = false;
+
+    if (typeof fromElapsed !== 'number') {
+      // Si se inicia desde otra página, arranca por la escena de esa página
+      let acc = 0;
+      fromElapsed = 0;
+      for (const s of TOUR_SCENES) {
+        if (s.url === currentPath()) { fromElapsed = acc; break; }
+        acc += s.duration;
+      }
+    }
+
+    state.tourElapsed = fromElapsed;
+    state.tourPaused = paused;
     state.lastSceneIndex = -1;
     updatePauseButtonUI();
     runTourTick();
@@ -328,7 +362,7 @@
 
     document.getElementById('tour-stop-btn')?.addEventListener('click', stopVideoTour);
 
-    // Formularios
+    // Formularios (existen solo en /ruta-patria y /contacto)
     document.getElementById('pedagogica-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fb = document.getElementById('pedagogica-feedback');
@@ -359,6 +393,16 @@
   document.addEventListener('DOMContentLoaded', () => {
     bindImageFallbacks();
     bindEvents();
+
+    // Continuar el recorrido en video si venía de otra página
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(TOUR_KEY) || 'null');
+      if (saved) {
+        sessionStorage.removeItem(TOUR_KEY);
+        startVideoTour(saved.elapsed, saved.paused);
+      }
+    } catch (_) { /* sin estado guardado */ }
+
     selectHito(0);
   });
 })();
