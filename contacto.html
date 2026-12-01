@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Noticias, operativos y agenda comunal de la Municipalidad de El Monte." />
-  <title>Noticias — Municipalidad de El Monte</title>
+  <meta name="description" content="Contacto, OIRS, ubicación y teléfonos de emergencia de la Municipalidad de El Monte." />
+  <title>Contacto y OIRS — Municipalidad de El Monte</title>
 
   <!-- Google Fonts: Baloo 2 y Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,110 +23,187 @@
   <link rel="stylesheet" href="/assets/css/styles.css" />
 </head>
 
-<body data-page="noticias" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
+<body data-page="contacto" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
 
   <!-- Header, footer, modal y reproductor los inyecta /assets/js/layout.js -->
   <main class="pt-32">
 
-    <section id="noticias" data-tour-step="3" class="py-16 lg:py-24 bg-white">
+    <section id="contacto" data-tour-step="4" class="py-16 lg:py-24 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <span class="inline-block bg-patria-lightyellow text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">Actualidad y Comunidad</span>
-            <h1 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Noticias y Operativos en Terreno</h1>
-            <p class="text-slate-600 text-sm sm:text-base mt-1">Información clara, jerarquizada y cercana para los vecinos y vecinas de El Monte.</p>
-          </div>
-          <a href="/contacto" class="inline-flex items-center gap-2 text-patria-blue font-bold text-sm hover:underline">
-            <span>Suscribirse al boletín vecinal</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
+
+        <div class="max-w-3xl mb-12">
+          <span class="inline-flex items-center gap-2 bg-blue-100 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+            <i class="fa-solid fa-comments" aria-hidden="true"></i> Canales Oficiales y OIRS
+          </span>
+          <h1 class="font-baloo text-3xl sm:text-4xl lg:text-5xl font-extrabold text-patria-blue">Contacto y Atención Ciudadana</h1>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Estamos para escucharte y orientarte. Comunícate directamente con las unidades municipales, agenda visitas
+            educativas o ingresa una solicitud OIRS en línea.
+          </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
-            <div class="relative h-44 bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Plaza.jpg" alt="Operativo Muni en tu Barrio" loading="lazy" decoding="async" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">En Terreno</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
-                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">"Muni en tu Barrio" llega a Villas Aguas Claras y Las Camelias</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Atención social, registro de hogares, orientación jurídica y servicios veterinarios directos en tu sector.</p>
-              </div>
-              <button type="button" data-tramite="fondeve" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
-                Ver horarios del operativo <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
-            <div class="relative h-44 bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Museo.jpg" alt="Postulaciones FONDEVE" loading="lazy" decoding="async" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-patria-yellow text-patria-blue text-[11px] font-extrabold px-3 py-1 rounded-full">Fondos Concursables</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
-                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Abiertas postulaciones al Fondo de Desarrollo Vecinal (FONDEVE)</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Organizaciones comunitarias y juntas de vecinos ya pueden descargar las bases y presentar sus proyectos.</p>
-              </div>
-              <button type="button" data-tramite="fondeve" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
-                Descargar bases aquí <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
-            <div class="relative h-44 bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Plaza.jpg" alt="Adopción responsable de mascotas" loading="lazy" decoding="async" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">Medio Ambiente</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
-                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Jornada de Adopción Responsable y Vacunación en Plaza Independencia</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Perritos rescatados buscan un hogar definitivo. Incluye implantación de microchip y control sanitario gratuito.</p>
-              </div>
-              <button type="button" data-tramite="ordenanzas" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
-                Conocer requisitos de adopción <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-card-hover transition flex flex-col">
-            <div class="relative h-44 bg-slate-100">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" data-fallback="/assets/img/hitos/Iglesia.jpg" alt="Portal Paciente CESFAM El Monte" loading="lazy" decoding="async" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-patria-blue text-white text-[11px] font-bold px-3 py-1 rounded-full">Salud Digital</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-xs font-semibold text-slate-400 block mb-1">Noviembre 2026</span>
-                <h3 class="font-baloo text-xl font-bold text-slate-900 leading-snug">Conoce el nuevo Portal Paciente del CESFAM El Monte</h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Revisa tus recetas, exámenes y próximas citaciones desde tu teléfono móvil sin hacer filas presenciales.</p>
-              </div>
-              <button type="button" data-tramite="salud" class="mt-4 text-xs font-bold text-patria-blue hover:underline inline-flex items-center gap-1 cursor-pointer">
-                Acceder con ClaveÚnica <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Instagram -->
-    <section id="instagram" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="inline-flex items-center gap-2 bg-blue-100 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i> En vivo
-            </span>
-            <h2 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Lo último en Instagram</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-patria-blue text-patria-yellow flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i></div>
+            <h3 class="font-baloo text-xl font-bold text-slate-900">Mesa Central</h3>
+            <p class="text-xs text-slate-500 mt-1">Atención telefónica municipal</p>
+            <a href="tel:+56225609700" class="mt-3 inline-block font-baloo text-2xl font-extrabold text-patria-blue hover:underline">+56 2 2560 9700</a>
           </div>
-          <a href="https://www.instagram.com/muni_elmonte/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-patria-blue hover:bg-patria-darkblue text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
-            Seguir a @muni_elmonte <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
-          </a>
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-patria-blue text-patria-yellow flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+            <h3 class="font-baloo text-xl font-bold text-slate-900">Edificio Consistorial</h3>
+            <p class="text-xs text-slate-500 mt-1">Frente a Plaza Independencia</p>
+            <p class="mt-3 font-bold text-sm text-slate-800">Av. Los Libertadores #277,<br />El Monte, Región Metropolitana</p>
+          </div>
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-patria-blue text-patria-yellow flex items-center justify-center text-xl mb-4"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
+            <h3 class="font-baloo text-xl font-bold text-slate-900">Horario Presencial</h3>
+            <p class="text-xs text-slate-500 mt-1">Atención de público y cajas</p>
+            <p class="mt-3 font-bold text-sm text-slate-800">Lunes a Viernes<br />08:30 a 14:00 horas</p>
+          </div>
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-patria-blue text-patria-yellow flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></div>
+            <h3 class="font-baloo text-xl font-bold text-slate-900">Correos Directos</h3>
+            <p class="text-xs text-slate-500 mt-1">Consultas y Ruta Patrimonial</p>
+            <div class="mt-3 space-y-1 text-xs font-bold text-patria-blue break-all">
+              <a href="mailto:contacto@munielmonte.cl" class="block hover:underline">contacto@munielmonte.cl</a>
+              <a href="mailto:contacto@turismoelmonte.cl" class="block hover:underline text-slate-700">contacto@turismoelmonte.cl</a>
+            </div>
+          </div>
         </div>
-        <!-- Se llena con /assets/js/instagram-feed.js leyendo /instagram.json -->
-        <div id="instagram-feed" class="min-h-[300px]"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+              <div>
+                <h3 class="font-baloo text-2xl sm:text-3xl font-extrabold text-patria-blue">Formulario de Contacto Ciudadano (OIRS)</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Envía tus consultas, sugerencias o solicitudes de tours educativos.</p>
+              </div>
+              <span class="hidden sm:inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full">Respuesta en 48 hrs hábiles</span>
+            </div>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nombre Completo *</label>
+                  <input id="c-name" type="text" required autocomplete="name" placeholder="Ej: Camila Castillo" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue focus:ring-2 focus:ring-patria-blue/15">
+                </div>
+                <div>
+                  <label for="c-rut" class="block text-xs font-bold text-slate-700 mb-1.5">RUT (Opcional)</label>
+                  <input id="c-rut" type="text" placeholder="Ej: 12.345.678-9" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue focus:ring-2 focus:ring-patria-blue/15">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-email" class="block text-xs font-bold text-slate-700 mb-1.5">Correo Electrónico *</label>
+                  <input id="c-email" type="email" required autocomplete="email" placeholder="vecino@correo.cl" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue focus:ring-2 focus:ring-patria-blue/15">
+                </div>
+                <div>
+                  <label for="c-phone" class="block text-xs font-bold text-slate-700 mb-1.5">Teléfono de Contacto *</label>
+                  <input id="c-phone" type="tel" required autocomplete="tel" placeholder="+56 9 1234 5678" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue focus:ring-2 focus:ring-patria-blue/15">
+                </div>
+              </div>
+
+              <div>
+                <label for="c-topic" class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de Solicitud / Departamento *</label>
+                <select id="c-topic" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue bg-white font-medium">
+                  <option value="Consulta General">Consulta General Municipal</option>
+                  <option value="Ruta de la Patria">Reserva Salida Pedagógica — Ruta de la Patria</option>
+                  <option value="Trámites y Tránsito">Trámites, Permisos de Circulación y Licencias</option>
+                  <option value="DIDECO y Social">DIDECO, Ayudas Sociales y FONDEVE</option>
+                  <option value="OIRS Reclamo/Sugerencia">OIRS: Sugerencia, Felicitación o Reclamo</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="c-msg" class="block text-xs font-bold text-slate-700 mb-1.5">Mensaje o Detalle de tu Solicitud *</label>
+                <textarea id="c-msg" rows="4" required placeholder="Escribe aquí tu consulta o solicitud..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-patria-blue focus:ring-2 focus:ring-patria-blue/15"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-lock text-patria-blue" aria-hidden="true"></i> Tus datos están protegidos por la Ley 19.628.
+                </span>
+                <button type="submit" class="bg-patria-blue hover:bg-patria-darkblue text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition transform hover:-translate-y-0.5 cursor-pointer text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane text-patria-yellow" aria-hidden="true"></i><span>Enviar Solicitud OIRS</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="contact-success" role="status" aria-live="polite" class="hidden mt-6 p-5 rounded-2xl bg-blue-50 border-2 border-patria-blue text-slate-800">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-patria-blue text-patria-yellow flex items-center justify-center shrink-0 text-lg"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+                <div>
+                  <h4 class="font-baloo text-xl font-extrabold text-patria-blue">¡Solicitud recibida con éxito!</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">Hemos registrado tu requerimiento en nuestra Oficina de Informaciones, Reclamos y Sugerencias (OIRS).</p>
+                  <div class="mt-3 inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-lg border border-blue-200 text-xs font-bold text-patria-blue">
+                    <span>N° de Ticket: <span id="ticket-number" class="font-mono text-sm">ELM-2026-8492</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-baloo text-xl font-bold text-patria-blue">¿Cómo llegar al Municipio?</h4>
+                <a href="https://www.google.com/maps/search/?api=1&query=Los+Libertadores+277%2C+9810274+El+Monte%2C+Regi%C3%B3n+Metropolitana%2C+Chile" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-patria-blue hover:underline flex items-center gap-1">
+                  Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden h-64 sm:h-72 bg-blue-50 border border-slate-200">
+                <iframe title="Ubicación de la Municipalidad de El Monte"
+                  src="https://www.google.com/maps?q=Los+Libertadores+277,+9810274+El+Monte,+Regi%C3%B3n+Metropolitana,+Chile&output=embed"
+                  class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <div id="emergencias" class="bg-white rounded-3xl p-6 border-2 border-patria-red/20 shadow-card">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-patria-red text-white flex items-center justify-center text-sm"><i class="fa-solid fa-truck-medical" aria-hidden="true"></i></span>
+                <div>
+                  <h4 class="font-baloo text-xl font-extrabold text-slate-900">Teléfonos de Emergencia</h4>
+                  <p class="text-xs text-slate-500">Atención 24/7 en la comuna</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <a href="tel:133" class="p-3 rounded-2xl bg-slate-50 hover:bg-red-50 border border-slate-200 transition">
+                  <span class="text-slate-500 block font-semibold">Carabineros</span>
+                  <span class="font-baloo text-lg font-extrabold text-patria-red">133</span>
+                </a>
+                <a href="tel:132" class="p-3 rounded-2xl bg-slate-50 hover:bg-red-50 border border-slate-200 transition">
+                  <span class="text-slate-500 block font-semibold">Bomberos El Monte</span>
+                  <span class="font-baloo text-lg font-extrabold text-patria-red">132</span>
+                </a>
+                <a href="tel:131" class="p-3 rounded-2xl bg-slate-50 hover:bg-red-50 border border-slate-200 transition">
+                  <span class="text-slate-500 block font-semibold">Ambulancia / SAPU</span>
+                  <span class="font-baloo text-lg font-extrabold text-patria-red">131</span>
+                </a>
+                <a href="tel:+56225609700" class="p-3 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition">
+                  <span class="text-slate-500 block font-semibold">Seguridad Pública</span>
+                  <span class="font-baloo text-base font-extrabold text-patria-blue">2 2560 9700</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-patria-blue text-white rounded-3xl p-6 shadow-card">
+              <h4 class="font-baloo text-xl font-bold text-patria-yellow">Ecosistema Digital Oficial</h4>
+              <p class="text-xs text-blue-100 mt-1 mb-4">Sigue nuestras cuentas oficiales verificadas con identidad unificada:</p>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://www.instagram.com/muni_elmonte/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/15 hover:bg-patria-yellow hover:text-patria-blue px-3.5 py-2 rounded-full text-xs font-bold transition">
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i> @muni_elmonte
+                </a>
+                <a href="https://www.instagram.com/turismo.elmonte/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/15 hover:bg-patria-yellow hover:text-patria-blue px-3.5 py-2 rounded-full text-xs font-bold transition">
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i> @turismo.elmonte
+                </a>
+                <a href="https://www.instagram.com/cultura_elmonte/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/15 hover:bg-patria-yellow hover:text-patria-blue px-3.5 py-2 rounded-full text-xs font-bold transition">
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i> @cultura_elmonte
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -134,7 +211,6 @@
   <script src="/assets/js/layout.js"></script>
   <script src="/assets/js/data.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
-  <script src="/assets/js/instagram-feed.js" defer></script>
 </body>
 
 </html>

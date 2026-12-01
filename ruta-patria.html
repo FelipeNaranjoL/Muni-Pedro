@@ -21,6 +21,17 @@
 
   <!-- Estilos Personalizados -->
   <link rel="stylesheet" href="/assets/css/styles.css" />
+  <style>
+    /* Sección campaña (Re)Vive la Patria — estilos locales a esta página */
+    .seal{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .75rem;border-radius:9999px;line-height:1.2}
+    .seal-y{background:#FFD500;color:#0039A6}
+    .seal-b{background:#0039A6;color:#FFD500}
+    .seal-w{background:rgba(255,255,255,.14);color:#FFD500;border:1px solid rgba(255,255,255,.3)}
+    @keyframes capIn{from{opacity:0;transform:translateX(18px) rotateY(-6deg)}to{opacity:1;transform:none}}
+    .cap-in{animation:capIn .45s ease both}
+    .book-spine{background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.12))}
+    @media (prefers-reduced-motion:reduce){.cap-in{animation:none}}
+  </style>
 </head>
 
 <body data-page="ruta-patria" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
@@ -154,6 +165,176 @@
           </div>
         </div>
 
+
+        <!-- ============ CAMPAÑA: EL LIBRO VIVO DE EL MONTE ============ -->
+        <div id="campana" class="mb-14">
+
+          <div class="text-center mb-8">
+            <p class="font-baloo text-lg sm:text-xl font-bold text-patria-blue">El Libro Vivo de El Monte: Nuestra Campaña</p>
+            <div class="mx-auto mt-2 h-1 w-24 rounded-full bg-patria-yellow"></div>
+          </div>
+
+          <!-- 1. Hero de campaña -->
+          <div class="grid lg:grid-cols-5 gap-8 lg:gap-10 items-center mb-12">
+            <div class="lg:col-span-3 space-y-5">
+              <span class="seal seal-y"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span>
+              <h2 class="font-baloo text-4xl sm:text-5xl font-extrabold text-patria-blue leading-[1.08]">
+                Una historia que no se lee: <span class="bg-patria-yellow px-2 rounded-xl inline-block -rotate-1">se atraviesa</span>
+              </h2>
+              <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                Transformamos el patrimonio de El Monte en un libro vivo de cinco capítulos. Desde nuestro portal itinerante
+                en Santiago hasta las calles de nuestra comuna, invitamos a colegios y familias a protagonizar el origen de Chile.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <a href="#salidas-pedagogicas" class="inline-flex items-center gap-2.5 bg-patria-blue hover:bg-patria-darkblue text-white font-bold px-7 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                  <i class="fa-solid fa-calendar-check text-patria-yellow" aria-hidden="true"></i> Agendar visita escolar gratuita
+                </a>
+                <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5"><i class="fa-solid fa-ticket text-patria-blue" aria-hidden="true"></i> 100% gratuita · cupos por temporada</span>
+              </div>
+            </div>
+
+            <!-- Visual: Libro Gigante "Portal a la Historia" (o video teaser si se define data-video) -->
+            <div class="lg:col-span-2">
+              <div id="cap-video" data-video="" class="relative rounded-3xl bg-patria-blue p-3 sm:p-4 shadow-2xl border-4 border-patria-yellow/90">
+                <div class="relative grid grid-cols-2 rounded-2xl overflow-hidden aspect-[4/3] bg-patria-cream">
+                  <div class="relative flex flex-col items-center justify-center text-center p-3 sm:p-5 bg-patria-cream">
+                    <div class="w-14 h-20 sm:w-16 sm:h-24 rounded-t-full border-4 border-patria-blue bg-patria-yellow/80 flex items-end justify-center mb-3"><span class="w-1.5 h-1.5 rounded-full bg-patria-blue mb-6"></span></div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-patria-blue/70">Libro Gigante BTL</p>
+                    <p class="font-baloo text-lg sm:text-2xl font-extrabold text-patria-blue leading-tight">Portal a la Historia</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Cruza la página hacia 1810</p>
+                  </div>
+                  <div class="relative">
+                    <img src="/assets/img/hitos/Hero.jpg" data-fallback="/assets/img/hitos/Iglesia.jpg" alt="Libro Gigante Portal a la Historia y patrimonio de El Monte" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <button type="button" id="cap-play" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-patria-yellow text-patria-blue shadow-yellow-glow flex items-center justify-center text-xl cursor-pointer hover:scale-105 transition" aria-label="Reproducir video teaser de 30 segundos"><i class="fa-solid fa-play ml-1" aria-hidden="true"></i></button>
+                  </div>
+                  <div class="book-spine pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2"></div>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2">
+                  <span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span>
+                  <span class="text-[11px] font-semibold text-blue-100">Teaser 0:30</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Selector de 5 capítulos -->
+          <div class="bg-white rounded-3xl shadow-card border border-slate-200 p-5 sm:p-8 mb-12">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <h3 class="font-baloo text-2xl sm:text-3xl font-extrabold text-patria-blue">Los cinco capítulos de la campaña</h3>
+              <span class="seal seal-b"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span>
+            </div>
+
+            <div role="tablist" aria-label="Capítulos de la campaña" id="cap-tabs" class="grid grid-cols-5 gap-2 sm:gap-3 max-w-2xl mb-6">
+            <button type="button" role="tab" id="cap-tab-0" aria-controls="cap-panel" aria-selected="true" data-cap="0" tabindex="0"
+              class="group rounded-b-2xl rounded-t-md border-2 border-t-4 border-slate-200 border-t-patria-yellow bg-white px-2 pt-2 pb-3 text-center text-patria-blue shadow-sm transition cursor-pointer hover:bg-blue-50 aria-selected:bg-patria-blue aria-selected:text-white aria-selected:border-patria-blue aria-selected:border-t-patria-yellow aria-selected:shadow-md aria-selected:-translate-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-widest opacity-70">Cap.</span>
+              <span class="block font-baloo text-2xl font-extrabold leading-none">I</span>
+              <span class="hidden sm:block mt-1 text-[11px] font-semibold leading-tight">La Portada</span>
+            </button>
+            <button type="button" role="tab" id="cap-tab-1" aria-controls="cap-panel" aria-selected="false" data-cap="1" tabindex="-1"
+              class="group rounded-b-2xl rounded-t-md border-2 border-t-4 border-slate-200 border-t-patria-yellow bg-white px-2 pt-2 pb-3 text-center text-patria-blue shadow-sm transition cursor-pointer hover:bg-blue-50 aria-selected:bg-patria-blue aria-selected:text-white aria-selected:border-patria-blue aria-selected:border-t-patria-yellow aria-selected:shadow-md aria-selected:-translate-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-widest opacity-70">Cap.</span>
+              <span class="block font-baloo text-2xl font-extrabold leading-none">II</span>
+              <span class="hidden sm:block mt-1 text-[11px] font-semibold leading-tight">El Prólogo</span>
+            </button>
+            <button type="button" role="tab" id="cap-tab-2" aria-controls="cap-panel" aria-selected="false" data-cap="2" tabindex="-1"
+              class="group rounded-b-2xl rounded-t-md border-2 border-t-4 border-slate-200 border-t-patria-yellow bg-white px-2 pt-2 pb-3 text-center text-patria-blue shadow-sm transition cursor-pointer hover:bg-blue-50 aria-selected:bg-patria-blue aria-selected:text-white aria-selected:border-patria-blue aria-selected:border-t-patria-yellow aria-selected:shadow-md aria-selected:-translate-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-widest opacity-70">Cap.</span>
+              <span class="block font-baloo text-2xl font-extrabold leading-none">III</span>
+              <span class="hidden sm:block mt-1 text-[11px] font-semibold leading-tight">El Índice</span>
+            </button>
+            <button type="button" role="tab" id="cap-tab-3" aria-controls="cap-panel" aria-selected="false" data-cap="3" tabindex="-1"
+              class="group rounded-b-2xl rounded-t-md border-2 border-t-4 border-slate-200 border-t-patria-yellow bg-white px-2 pt-2 pb-3 text-center text-patria-blue shadow-sm transition cursor-pointer hover:bg-blue-50 aria-selected:bg-patria-blue aria-selected:text-white aria-selected:border-patria-blue aria-selected:border-t-patria-yellow aria-selected:shadow-md aria-selected:-translate-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-widest opacity-70">Cap.</span>
+              <span class="block font-baloo text-2xl font-extrabold leading-none">IV</span>
+              <span class="hidden sm:block mt-1 text-[11px] font-semibold leading-tight">El Relato</span>
+            </button>
+            <button type="button" role="tab" id="cap-tab-4" aria-controls="cap-panel" aria-selected="false" data-cap="4" tabindex="-1"
+              class="group rounded-b-2xl rounded-t-md border-2 border-t-4 border-slate-200 border-t-patria-yellow bg-white px-2 pt-2 pb-3 text-center text-patria-blue shadow-sm transition cursor-pointer hover:bg-blue-50 aria-selected:bg-patria-blue aria-selected:text-white aria-selected:border-patria-blue aria-selected:border-t-patria-yellow aria-selected:shadow-md aria-selected:-translate-y-1">
+              <span class="block text-[10px] font-bold uppercase tracking-widest opacity-70">Cap.</span>
+              <span class="block font-baloo text-2xl font-extrabold leading-none">V</span>
+              <span class="hidden sm:block mt-1 text-[11px] font-semibold leading-tight">El Epílogo</span>
+            </button>
+            </div>
+
+            <div id="cap-panel" role="tabpanel" aria-labelledby="cap-tab-0" aria-live="polite" tabindex="0" class="grid lg:grid-cols-12 rounded-2xl overflow-hidden border border-slate-200 focus:outline-none">
+              <div class="lg:col-span-4 bg-patria-blue text-white p-6 sm:p-8 flex flex-row lg:flex-col items-center lg:items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-widest text-patria-yellow">Capítulo <span id="cap-num-text">1</span> de 5</p>
+                  <p id="cap-roman" class="font-baloo text-7xl sm:text-8xl font-extrabold text-patria-yellow leading-none mt-1">I</p>
+                </div>
+                <div class="text-right lg:text-left">
+                  <p id="cap-kind" class="text-xs font-semibold text-blue-100 mb-2"></p>
+                  <span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span>
+                </div>
+              </div>
+              <div class="lg:col-span-8 p-6 sm:p-8 bg-white">
+                <div id="cap-body" class="cap-in">
+                  <h4 id="cap-title" class="font-baloo text-2xl sm:text-3xl font-extrabold text-patria-blue"></h4>
+                  <p id="cap-sub" class="mt-1 inline-block bg-patria-lightyellow text-patria-blue font-bold text-sm px-3 py-1 rounded-full"></p>
+                  <p id="cap-text" class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4"></p>
+                  <div class="mt-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Qué incluye</p>
+                    <ul id="cap-items" class="flex flex-wrap gap-2"></ul>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <button type="button" data-cap-nav="-1" class="text-sm font-bold text-patria-blue hover:underline flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:no-underline disabled:cursor-default"><i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i> Página anterior</button>
+                  <div id="cap-dots" class="flex items-center gap-1.5" aria-hidden="true"></div>
+                  <button type="button" data-cap-nav="1" class="text-sm font-bold text-patria-blue hover:underline flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:no-underline disabled:cursor-default">Pasar página <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Cifras de impacto y cierre -->
+          <div id="cap-stats" class="bg-patria-blue text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-patria-yellow/15 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="text-center max-w-2xl mx-auto mb-8">
+                <h3 class="font-baloo text-3xl sm:text-4xl font-extrabold">La campaña en cifras</h3>
+                <p class="text-blue-100 text-sm mt-1">Metas de impacto de la ruta patrimonial para colegios y familias.</p>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-5 text-center backdrop-blur-sm">
+            <i class="fa-solid fa-landmark text-patria-yellow text-xl mb-2" aria-hidden="true"></i>
+            <p class="font-baloo text-5xl sm:text-6xl font-extrabold text-patria-yellow leading-none"><span data-count="4">4</span></p>
+            <h4 class="font-baloo text-lg font-bold mt-2">Estaciones Históricas</h4>
+            <p class="text-xs text-blue-100 mt-1 leading-snug">Ruta patrimonial unificada</p>
+            <div class="mt-3"><span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span></div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-5 text-center backdrop-blur-sm">
+            <i class="fa-solid fa-handshake text-patria-yellow text-xl mb-2" aria-hidden="true"></i>
+            <p class="font-baloo text-5xl sm:text-6xl font-extrabold text-patria-yellow leading-none"><span data-count="20">20</span></p>
+            <h4 class="font-baloo text-lg font-bold mt-2">Alianzas Directas</h4>
+            <p class="text-xs text-blue-100 mt-1 leading-snug">Convenios con establecimientos educacionales</p>
+            <div class="mt-3"><span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span></div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-5 text-center backdrop-blur-sm">
+            <i class="fa-solid fa-bus text-patria-yellow text-xl mb-2" aria-hidden="true"></i>
+            <p class="font-baloo text-5xl sm:text-6xl font-extrabold text-patria-yellow leading-none"><span data-count="80">80</span></p>
+            <h4 class="font-baloo text-lg font-bold mt-2">Visitas Guiadas</h4>
+            <p class="text-xs text-blue-100 mt-1 leading-snug">Salidas pedagógicas gratuitas al año</p>
+            <div class="mt-3"><span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span></div>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-5 text-center backdrop-blur-sm">
+            <i class="fa-solid fa-universal-access text-patria-yellow text-xl mb-2" aria-hidden="true"></i>
+            <p class="font-baloo text-5xl sm:text-6xl font-extrabold text-patria-yellow leading-none"><span data-count="100">100</span>%</p>
+            <h4 class="font-baloo text-lg font-bold mt-2">Inclusiva</h4>
+            <p class="text-xs text-blue-100 mt-1 leading-snug">Mapa con lectura Braille y audioguías QR</p>
+            <div class="mt-3"><span class="seal seal-w"><i class="fa-solid fa-book-open" aria-hidden="true"></i> (Re)Vive la Patria · El Monte</span></div>
+          </div>
+              </div>
+              <div class="text-center mt-8">
+                <a href="#salidas-pedagogicas" class="inline-flex items-center justify-center gap-2 bg-patria-yellow hover:bg-yellow-300 text-patria-blue font-extrabold px-8 py-4 rounded-2xl shadow-yellow-glow transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                  Reserva el cupo de tu colegio aquí <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Salidas Pedagógicas -->
         <div id="salidas-pedagogicas" class="bg-patria-blue text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
           <div class="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-patria-yellow/15 pointer-events-none"></div>
@@ -227,6 +408,92 @@
   <script src="/assets/js/layout.js"></script>
   <script src="/assets/js/data.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
+  <script>
+  // Sección campaña (Re)Vive la Patria: capítulos, cifras y teaser. Autocontenido.
+  (() => {
+    const root = document.getElementById('campana');
+    if (!root) return;
+
+    const CH = [
+      { n: 'I', t: 'La Portada', k: 'Relanzamiento y Rebranding', s: 'Nos estamos (re)novando',
+        d: 'Renovar nuestra identidad comunal bajo el sello (Re)Vive la Patria, unificando la señalética en carretera, el mapa interactivo con QR y nuestros canales digitales.',
+        i: [['fa-road', 'Señalética en carretera'], ['fa-qrcode', 'Mapa interactivo con QR'], ['fa-hashtag', 'Canales digitales unificados']] },
+      { n: 'II', t: 'El Prólogo en la Calle', k: 'Lanzamiento del Portal BTL', s: 'Cruza la página hacia 1810',
+        d: 'Llevamos el corazón de la campaña —el Libro Gigante Portal a la Historia— a puntos clave de Santiago y visitamos colegios con La Caja de El Monte para despertar curiosidad antes de abrir cupos.',
+        i: [['fa-book-open', 'Libro Gigante «Portal a la Historia»'], ['fa-box-open', 'La Caja de El Monte'], ['fa-location-dot', 'Puntos clave de Santiago']] },
+      { n: 'III', t: 'El Índice y la Reserva', k: 'Convocatoria Escolar', s: 'El aula se traslada donde nació Chile',
+        d: 'Alianzas directas con colegios (sin burocracia externa) para agendar salidas pedagógicas 100% gratuitas, con cupos organizados por temporada.',
+        i: [['fa-handshake', 'Alianzas directas con colegios'], ['fa-ticket', 'Salidas 100% gratuitas'], ['fa-calendar-days', 'Cupos por temporada']] },
+      { n: 'IV', t: 'El Cuerpo del Relato', k: 'Experiencia en Terreno', s: 'Quien vive la ruta, vuelve',
+        d: 'Recorrido guiado por nuestras 4 estaciones históricas con Mapa Inclusivo (Braille + QR de audioguías), Búsqueda del Tesoro y entrega de la Medalla Conmemorativa (Re)Vive la Patria.',
+        i: [['fa-landmark', '4 estaciones históricas'], ['fa-universal-access', 'Mapa Inclusivo Braille + QR'], ['fa-map-location-dot', 'Búsqueda del Tesoro'], ['fa-medal', 'Medalla Conmemorativa']] },
+      { n: 'V', t: 'El Epílogo que Vuelve a Casa', k: 'Retorno Familiar', s: 'La historia continúa con los tuyos',
+        d: 'Cada estudiante lleva su medalla a casa y motiva a su familia a volver en verano y fines de semana para disfrutar de la gastronomía, el comercio y la cultura local de El Monte.',
+        i: [['fa-medal', 'La medalla vuelve a casa'], ['fa-sun', 'Regreso en verano y fines de semana'], ['fa-utensils', 'Gastronomía, comercio y cultura local']] }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const tabs = [...root.querySelectorAll('[data-cap]')];
+    const navBtns = [...root.querySelectorAll('[data-cap-nav]')];
+    const dots = $('cap-dots');
+    dots.innerHTML = CH.map(() => '<span class="w-2 h-2 rounded-full bg-slate-300 transition"></span>').join('');
+    let cur = 0;
+
+    function select(i, focus) {
+      cur = Math.max(0, Math.min(CH.length - 1, i));
+      const c = CH[cur];
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+      $('cap-panel').setAttribute('aria-labelledby', 'cap-tab-' + cur);
+      $('cap-num-text').textContent = cur + 1;
+      $('cap-roman').textContent = c.n;
+      $('cap-kind').textContent = c.k;
+      $('cap-title').textContent = c.t;
+      $('cap-sub').textContent = c.s;
+      $('cap-text').textContent = c.d;
+      $('cap-items').innerHTML = c.i.map(([ic, tx]) =>
+        '<li class="inline-flex items-center gap-2 bg-blue-50 text-patria-blue text-xs font-semibold px-3 py-1.5 rounded-full"><i class="fa-solid ' + ic + ' text-patria-blue" aria-hidden="true"></i>' + tx + '</li>').join('');
+      [...dots.children].forEach((d, k) => { d.classList.toggle('bg-patria-blue', k === cur); d.classList.toggle('bg-slate-300', k !== cur); d.classList.toggle('w-5', k === cur); d.classList.toggle('w-2', k !== cur); });
+      navBtns.forEach((b) => { b.disabled = (b.dataset.capNav === '-1' && cur === 0) || (b.dataset.capNav === '1' && cur === CH.length - 1); });
+      const body = $('cap-body'); body.classList.remove('cap-in'); void body.offsetWidth; body.classList.add('cap-in');
+      if (focus) tabs[cur].focus();
+    }
+
+    tabs.forEach((t, k) => t.addEventListener('click', () => select(k)));
+    $('cap-tabs').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); select(cur + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select(cur - 1, true); }
+      if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+      if (e.key === 'End') { e.preventDefault(); select(CH.length - 1, true); }
+    });
+    navBtns.forEach((b) => b.addEventListener('click', () => select(cur + Number(b.dataset.capNav))));
+    select(0);
+
+    // Cifras: cuentan al entrar en pantalla (el HTML ya trae el valor final si no hay JS)
+    const counters = [...root.querySelectorAll('[data-count]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animate(el) {
+      const end = Number(el.dataset.count); const t0 = performance.now(); const dur = 1200;
+      const step = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); counters.forEach((c) => { c.textContent = '0'; animate(c); }); } }, { threshold: 0.3 }).observe($('cap-stats'));
+    }
+
+    // Teaser: si defines data-video="/assets/video/teaser.mp4" en #cap-video, el botón lo reproduce; si no, se oculta
+    const stage = $('cap-video'); const play = $('cap-play');
+    const src = stage.dataset.video;
+    if (!src) { play.hidden = true; }
+    else {
+      play.addEventListener('click', () => {
+        const v = document.createElement('video');
+        v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+        v.className = 'absolute inset-0 w-full h-full object-cover bg-black';
+        play.parentElement.appendChild(v); play.hidden = true;
+      });
+    }
+  })();
+  </script>
 </body>
 
 </html>

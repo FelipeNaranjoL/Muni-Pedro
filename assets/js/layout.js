@@ -3,12 +3,18 @@
 (() => {
   const page = document.body.dataset.page || 'inicio';
   const NAV = [
-    ['/', 'Inicio', 'inicio'],
-    ['/tramites', 'Trámites y Servicios', 'tramites'],
-    ['/ruta-patria', 'Ruta de la Patria', 'ruta-patria'],
-    ['/noticias', 'Noticias', 'noticias'],
-    ['/contacto', 'Contacto', 'contacto']
+    ['/index.html', 'Inicio', 'inicio'],
+    ['/tramites.html', 'Trámites y Servicios', 'tramites'],
+    ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria'],
+    ['/noticias.html', 'Noticias', 'noticias'],
+    ['/contacto.html', 'Contacto', 'contacto']
   ];
+  // Submenú "Municipalidad"
+  const MUNI = [
+    ['/autoridades.html', 'Autoridades', 'autoridades', 'fa-user-tie'],
+    ['/oficinas-municipales.html', 'Oficinas Municipales', 'oficinas', 'fa-building-columns']
+  ];
+  const muniActive = MUNI.some((m) => m[2] === page);
 
   const logo = (c, cls) => `<svg class="${cls}" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Municipalidad de El Monte"><circle cx="172" cy="34" r="21" fill="#FFD500"/><path d="M56 54V42L70 34V22H65V18H70V11H74V18H79V22H74V34L88 42V50L106 58L136 42C142 39 148 40 153 44L165 53L177 48C182 46 187 47 192 50L224 64" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 27C69 25.3431 70.3431 24 72 24C73.6569 24 75 25.3431 75 27V32H69V27Z" fill="${c}"/><text x="24" y="84" fill="${c}" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="40" letter-spacing="-0.5">El Monte</text><path d="M52 94C95 85 140 87 185 95" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M156 91C182 86 205 87 226 92" stroke="#FFD500" stroke-width="4.5" stroke-linecap="round"/><line x1="28" y1="104" x2="44" y2="104" stroke="#FFD500" stroke-width="2.5" stroke-linecap="round"/><text x="130" y="107" text-anchor="middle" fill="${c}" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing="2.2">DONDE NACE LA PATRIA</text><line x1="216" y1="104" x2="232" y2="104" stroke="#FFD500" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 
@@ -16,6 +22,21 @@
     `<a href="${href}" ${page === key ? 'aria-current="page"' : ''} class="transition ${page === key ? 'text-patria-blue border-b-2 border-patria-yellow pb-1' : 'hover:text-patria-blue'}">${label}</a>`;
   const mobLink = ([href, label, key]) =>
     `<a href="${href}" data-close-menu ${page === key ? 'aria-current="page"' : ''} class="block px-4 py-2.5 rounded-xl font-semibold ${page === key ? 'bg-blue-50 text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}">${label}</a>`;
+
+  const deskMuni = `<div class="relative group">
+    <button type="button" aria-haspopup="true" class="inline-flex items-center gap-1.5 transition ${muniActive ? 'text-patria-blue border-b-2 border-patria-yellow pb-1' : 'hover:text-patria-blue'}">Municipalidad <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"></i></button>
+    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
+      <div class="w-60 rounded-2xl bg-white border border-slate-200 shadow-card-hover p-2">
+        ${MUNI.map(([h, l, k, ic]) => `<a href="${h}" ${page === k ? 'aria-current="page"' : ''} class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${page === k ? 'bg-blue-50 text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}"><span class="w-8 h-8 rounded-lg bg-blue-50 text-patria-blue flex items-center justify-center"><i class="fa-solid ${ic}" aria-hidden="true"></i></span>${l}</a>`).join('')}
+      </div>
+    </div>
+  </div>`;
+  const mobMuni = `<details ${muniActive ? 'open' : ''} class="group rounded-xl ${muniActive ? 'bg-blue-50' : ''}">
+    <summary class="flex items-center justify-between px-4 py-2.5 rounded-xl font-semibold cursor-pointer list-none [&::-webkit-details-marker]:hidden ${muniActive ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}">Municipalidad <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i></summary>
+    <div class="pl-4 pb-1 space-y-1">${MUNI.map(([h, l, k, ic]) => `<a href="${h}" data-close-menu ${page === k ? 'aria-current="page"' : ''} class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold ${page === k ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}"><i class="fa-solid ${ic} text-patria-blue w-4" aria-hidden="true"></i>${l}</a>`).join('')}</div>
+  </details>`;
+  const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
+  const mobNav = [mobLink(NAV[0]), mobMuni, ...NAV.slice(1).map(mobLink)].join('');
 
   const header = `
 <header id="top-nav" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
@@ -29,21 +50,21 @@
       <div class="flex items-center gap-3">
         <button type="button" data-tramite="transparencia" class="hover:text-patria-yellow transition font-medium inline-flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-scale-balanced text-patria-yellow" aria-hidden="true"></i> Transparencia Activa</button>
         <span class="text-blue-400" aria-hidden="true">|</span>
-        <a href="/contacto#emergencias" class="text-patria-yellow font-bold hover:underline inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-patria-red inline-block"></span> Emergencias</a>
+        <a href="/contacto.html#emergencias" class="text-patria-yellow font-bold hover:underline inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-patria-red inline-block"></span> Emergencias</a>
       </div>
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio Municipalidad de El Monte">${logo('#0039A6', 'h-14 w-auto transition-transform duration-300 group-hover:scale-105')}</a>
-    <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 font-semibold text-sm text-slate-700">${NAV.map(deskLink).join('')}</nav>
+    <a href="/index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio Municipalidad de El Monte">${logo('#0039A6', 'h-14 w-auto transition-transform duration-300 group-hover:scale-105')}</a>
+    <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-slate-700">${deskNav}</nav>
     <div class="flex items-center gap-2.5">
       <button type="button" data-action="start-tour" id="nav-tour-btn" class="inline-flex items-center gap-2 bg-patria-yellow hover:bg-yellow-400 text-patria-blue font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-yellow-glow transition transform hover:-translate-y-0.5 cursor-pointer">
-        <span class="w-6 h-6 rounded-full bg-patria-blue text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-play ml-0.5" aria-hidden="true"></i></span><span>Recorrido en Video</span>
+        <span class="w-6 h-6 rounded-full bg-patria-blue text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-play ml-0.5" aria-hidden="true"></i></span><span class="hidden sm:inline lg:hidden xl:inline">Recorrido en Video</span>
       </button>
       <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-xl text-patria-blue hover:bg-blue-50 focus:outline-none cursor-pointer" aria-label="Abrir menú"><i class="fa-solid fa-bars text-xl" aria-hidden="true"></i></button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">${NAV.map(mobLink).join('')}</div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">${mobNav}</div>
 </header>`;
 
   const footer = `
@@ -54,7 +75,8 @@
         <p class="text-blue-100 text-xs sm:text-sm max-w-sm leading-relaxed">Ilustre Municipalidad de El Monte. Uniendo patrimonio histórico, cercanía comunitaria y gestión digital moderna al servicio de nuestros vecinos.</p></div>
       <div class="md:col-span-3 space-y-2.5 text-sm"><h5 class="font-baloo text-lg font-bold text-patria-yellow">Navegación</h5>
         <ul class="space-y-2 text-blue-100 text-xs sm:text-sm">${NAV.map(([h, l]) => `<li><a href="${h}" class="hover:text-white transition">${l}</a></li>`).join('')}
-        <li><a href="/ruta-patria#salidas-pedagogicas" class="hover:text-white transition">Salidas Pedagógicas</a></li></ul></div>
+        <li><a href="/ruta-patria.html#salidas-pedagogicas" class="hover:text-white transition">Salidas Pedagógicas</a></li>
+        ${MUNI.map(([h, l]) => `<li><a href="${h}" class="hover:text-white transition">${l}</a></li>`).join('')}</ul></div>
       <div class="md:col-span-4 space-y-2.5 text-sm"><h5 class="font-baloo text-lg font-bold text-patria-yellow">Transparencia y Normativa</h5>
         <ul class="space-y-2 text-blue-100 text-xs sm:text-sm">
           <li><button type="button" data-tramite="transparencia" class="hover:text-white transition cursor-pointer">Transparencia Activa (Ley 20.285)</button></li>
@@ -97,7 +119,7 @@
     <p id="modal-desc" class="text-slate-600 text-sm mt-2 leading-relaxed"></p>
     <div class="mt-5 bg-slate-50 rounded-2xl p-4 border border-slate-200/80"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Requisitos y Documentación:</h4><ul id="modal-reqs" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul></div>
     <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <a id="modal-action-link" href="/contacto" data-close-tramite class="flex-1 bg-patria-blue hover:bg-patria-darkblue text-white font-bold py-3 px-5 rounded-xl text-center text-sm transition">Gestionar / Solicitar Orientación</a>
+      <a id="modal-action-link" href="/contacto.html" data-close-tramite class="flex-1 bg-patria-blue hover:bg-patria-darkblue text-white font-bold py-3 px-5 rounded-xl text-center text-sm transition">Gestionar / Solicitar Orientación</a>
       <button type="button" data-close-tramite class="py-3 px-5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">Cerrar</button>
     </div>
   </div>

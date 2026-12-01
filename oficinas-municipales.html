@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Responsables, contactos y funciones de las oficinas de la Municipalidad de El Monte." />
+  <title>Oficinas Municipales — Municipalidad de El Monte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+
+<body data-page="oficinas" class="antialiased selection:bg-patria-yellow selection:text-patria-blue">
+
+  <!-- Header, footer, modal y reproductor los inyecta /assets/js/layout.js -->
+  <main class="pt-32">
+
+    <section class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="inline-flex items-center gap-2 bg-blue-100 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+            <i class="fa-solid fa-landmark" aria-hidden="true"></i> Municipalidad
+          </span>
+          <h1 class="font-baloo text-3xl sm:text-4xl lg:text-5xl font-extrabold text-patria-blue">Oficinas Municipales</h1>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Responsables, contactos y funciones de cada unidad del municipio.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-sm">
+          <p id="ofi-count" class="font-semibold text-slate-600" aria-live="polite"></p>
+        </div>
+
+        <div id="ofi-list" class="space-y-5" aria-live="polite"></div>
+
+        <nav id="ofi-pager" aria-label="Paginación de oficinas" class="mt-10 flex flex-wrap items-center justify-center gap-2"></nav>
+
+        <p class="mt-10 text-xs text-slate-500 text-center">
+          Información tomada de la página oficial
+          <a href="https://www.munielmonte.cl/oficinas-municipales.html" target="_blank" rel="noopener noreferrer" class="text-patria-blue font-semibold hover:underline">munielmonte.cl</a>.
+          Los datos pueden haber cambiado: ante dudas, llama a la Mesa Central
+          <a href="tel:+56225609700" class="text-patria-blue font-semibold hover:underline">+56 2 2560 9700</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/data.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+  <script>
+  // Oficinas Municipales con paginación (5 por página). Datos de munielmonte.cl/oficinas-municipales.html
+  (() => {
+    const OFICINAS = [
+      { n: 'Alcaldía', r: 'Alcaldesa', p: 'Zandra Maulén Jofré', e: 'alcaldesa@munielmonte.cl', t: '225609702', ic: 'fa-landmark',
+        a: 'Dirige, administra y vigila el buen funcionamiento de la Municipalidad. Administra los bienes municipales y nacionales de uso público, preside el Concejo Municipal con derecho a voto y representa a la municipalidad judicial y extrajudicialmente.' },
+      { n: 'Administración Municipal', r: 'Administrador Municipal', p: 'Dante Aguirre Bravo', e: 'dante.aguirre@munielmonte.cl', t: '225609722', ic: 'fa-briefcase',
+        a: 'Vela por la gestión y ejecución técnica de las políticas, planes y programas municipales, controla cronogramas, metas y plazos de tramitación, y coordina las unidades municipales y las atribuciones que le delegue el alcalde.' },
+      { n: 'Gabinete', r: 'Jefe de Gabinete', p: 'Pablo Kappes Zuñiga', e: 'pkappes@munielmonte.cl', t: '225609704', ic: 'fa-calendar-check',
+        a: 'Coordina las actividades y la agenda del alcalde, reúne los temas de tabla del Concejo Municipal, revisa los documentos que debe firmar el alcalde y controla los plazos de sus requerimientos.' },
+      { n: 'Secretaría Municipal', r: 'Secretario Municipal', p: 'Max Herrera Fuentes', e: 'maxherrera@munielmonte.cl', t: '225609721', ic: 'fa-stamp',
+        a: 'Apoya la gestión administrativa del alcalde, dirige la secretaría administrativa de la Municipalidad, del Concejo Municipal y del Consejo Económico y Social Comunal, y actúa como ministro de fe.',
+        u: ['Redacción y Decretos', 'Partes y Archivo', 'Secretaría del Concejo'] },
+      { n: 'Dirección de Control', r: 'Director de Control', p: 'Rodrigo Videla Perez', e: 'rvidela@munielmonte.cl', t: '225609715', ic: 'fa-scale-balanced',
+        a: 'Asesora al alcalde y realiza la auditoría operativa interna para fiscalizar la legalidad de la actuación municipal. Controla la ejecución financiera y presupuestaria y advierte al alcalde y al concejo sobre actos ilegales o déficit.' },
+      { n: 'Departamento de Tránsito', r: 'Jefa del Departamento', p: 'Ana Delia Muñoz', e: 'amunoz@munielmonte.cl', t: '225609771', ic: 'fa-car-side',
+        a: 'Vela por el cumplimiento de las normas de tránsito y transporte público: otorga y renueva licencias de conducir y permisos de circulación, determina el sentido de circulación y señaliza las vías públicas.',
+        u: ['Licencias de conducir', 'Permisos de circulación', 'Estudios e ingeniería de tránsito'] },
+      { n: 'Relaciones Públicas', r: 'Encargado/a', p: '', e: '', t: '225609712', ic: 'fa-bullhorn',
+        a: 'Procura una comunicación eficaz entre la comunidad y el municipio: informa sobre las actividades municipales, mantiene al alcalde al tanto de lo que publican los medios y asesora en comunicación social y protocolo. Depende de Gabinete.' },
+      { n: 'Dirección de SECPLAC', r: 'Director de SECPLAC', p: 'Jaime Ibarra Araya', e: 'jibarra@munielmonte.cl', t: '225609736', ic: 'fa-compass-drafting',
+        a: 'Orienta e impulsa el desarrollo territorial y social de la comuna: formula planes, programas y proyectos, realiza diseños y estudios para obras, gestiona financiamiento y elabora información para la planificación comunal.' },
+      { n: 'Dirección de Desarrollo Comunitario (DIDECO)', r: 'Directora de DIDECO', p: 'Paola Gacetett Gasetet', e: 'pgacett@munielmonte.cl', t: '225609757', ic: 'fa-hand-holding-heart',
+        a: 'Promueve el desarrollo económico, social y cultural de la comuna, presta asesoría técnica a las organizaciones comunitarias y administra los programas sociales y asistenciales del municipio.',
+        u: ['Asistencia Social', 'Organizaciones Comunitarias', 'Recreación y Deportes'] },
+      { n: 'Dirección de Obras', r: 'Director de Obras', p: 'David Márquez Medel', e: 'dmarquez@munielmonte.cl', t: '225609723', ic: 'fa-helmet-safety',
+        a: 'Unidad asesora y operativa en materias de Plan Regulador Comunal, permisos de edificación, inspección y ejecución de proyectos de inversión. Resuelve las materias que la Ley General de Urbanismo y Construcciones le asigna.' },
+      { n: 'Departamento de Administración y Finanzas', r: 'Jefe de Administración y Finanzas', p: 'Claudio Fuenzalida', e: 'claudio.fuenzalida@munielmonte.cl', t: '225609731', ic: 'fa-coins',
+        a: 'Optimiza el uso de los recursos financieros mediante la gestión contable y presupuestaria, regula los ingresos municipales, visa los decretos de pago y administra el personal y los recursos materiales del municipio.',
+        u: ['Contabilidad y Presupuesto', 'Tesorería', 'Rentas y Finanzas', 'Personal', 'Informática'] },
+      { n: 'Departamento de Aseo y Ornato', r: 'Jefe del Departamento', p: '', e: '', t: '228183363', ic: 'fa-leaf',
+        a: 'Aplica las normas ambientales de competencia municipal y vela por el aseo de vías públicas, plazas y jardines, la recolección y disposición de residuos, las áreas verdes y el uso de los vehículos municipales.',
+        u: ['Áreas Verdes', 'Relaciones Públicas DAO', 'Movilización', 'Emergencia', 'Medio Ambiente y Zoonosis'] },
+      { n: 'Tesorería Municipal', r: 'Tesorera Municipal', p: 'Pamela Vivanco', e: 'pvivanco@munielmonte.cl', t: '225609726', ic: 'fa-vault',
+        a: 'Custodia los fondos y valores municipales, maneja las cuentas corrientes, efectúa los pagos y las rendiciones de cuentas, administra las cajas recaudadoras, vende especies valoradas e informa a los contribuyentes sobre sus pagos.' }
+    ];
+    const PER = 5;
+    const pages = Math.ceil(OFICINAS.length / PER);
+    const list = document.getElementById('ofi-list');
+    const pager = document.getElementById('ofi-pager');
+    const count = document.getElementById('ofi-count');
+    const fmtTel = (d) => '2 ' + d.slice(1, 5) + ' ' + d.slice(5);
+
+    const card = (o) => `
+      <article class="rounded-3xl bg-white border border-slate-200 shadow-card p-6 flex flex-col sm:flex-row gap-5">
+        <div class="shrink-0 w-14 h-14 rounded-2xl bg-blue-50 text-patria-blue flex items-center justify-center text-2xl"><i class="fa-solid ${o.ic}" aria-hidden="true"></i></div>
+        <div class="flex-1 min-w-0">
+          <h2 class="font-baloo text-2xl font-bold text-patria-blue leading-tight">${o.n}</h2>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5">${o.r}</p>
+          <p class="mt-2 font-semibold ${o.p ? 'text-slate-900' : 'text-slate-400 italic'}">${o.p || 'Responsable por confirmar'}</p>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">${o.a}</p>
+          ${o.u ? `<div class="mt-3"><p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Unidades dependientes</p><ul class="flex flex-wrap gap-2">${o.u.map((x) => `<li class="bg-blue-50 text-patria-blue text-xs font-semibold px-3 py-1 rounded-full">${x}</li>`).join('')}</ul></div>` : ''}
+          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            <a href="tel:+56${o.t}" class="inline-flex items-center gap-2 text-patria-blue hover:underline"><i class="fa-solid fa-phone text-xs" aria-hidden="true"></i> +56 ${fmtTel(o.t)}</a>
+            ${o.e ? `<a href="mailto:${o.e}" class="inline-flex items-center gap-2 text-patria-blue hover:underline break-all"><i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i> ${o.e}</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+
+    function render(page, scroll) {
+      page = Math.max(1, Math.min(pages, page));
+      const from = (page - 1) * PER;
+      const slice = OFICINAS.slice(from, from + PER);
+      list.innerHTML = slice.map(card).join('');
+      count.textContent = `Mostrando ${from + 1}–${from + slice.length} de ${OFICINAS.length} oficinas`;
+      const btn = 'min-w-10 h-10 px-3 rounded-xl font-bold text-sm border transition cursor-pointer disabled:opacity-40 disabled:cursor-default';
+      pager.innerHTML =
+        `<button type="button" data-p="${page - 1}" class="${btn} bg-white border-slate-300 text-patria-blue hover:bg-blue-50" ${page === 1 ? 'disabled' : ''} aria-label="Página anterior"><i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></button>` +
+        Array.from({ length: pages }, (_, k) => k + 1).map((n) =>
+          `<button type="button" data-p="${n}" ${n === page ? 'aria-current="page"' : ''} class="${btn} ${n === page ? 'bg-patria-blue border-patria-blue text-white' : 'bg-white border-slate-300 text-patria-blue hover:bg-blue-50'}" aria-label="Ir a la página ${n}">${n}</button>`).join('') +
+        `<button type="button" data-p="${page + 1}" class="${btn} bg-white border-slate-300 text-patria-blue hover:bg-blue-50" ${page === pages ? 'disabled' : ''} aria-label="Página siguiente"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i></button>`;
+      history.replaceState(null, '', page === 1 ? location.pathname : '#pagina-' + page);
+      if (scroll) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    pager.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-p]');
+      if (b && !b.disabled) render(Number(b.dataset.p), true);
+    });
+    const m = location.hash.match(/^#pagina-(\d+)$/);
+    render(m ? Number(m[1]) : 1, false);
+  })();
+  </script>
+</body>
+
+</html>

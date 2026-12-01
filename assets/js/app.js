@@ -16,11 +16,12 @@
   };
 
   // Ruta actual normalizada: "/", "/tramites", "/noticias"...
-  const currentPath = () => {
-    let p = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  const normPath = (u) => {
+    let p = u.replace(/index\.html$/, '').replace(/\.html$/, '');
     if (p.length > 1) p = p.replace(/\/$/, '');
     return p || '/';
   };
+  const currentPath = () => normPath(location.pathname);
 
   function setBodyScrollLocked(locked) {
     document.body.style.overflow = locked ? 'hidden' : '';
@@ -192,7 +193,7 @@
       const scene = TOUR_SCENES[activeIdx];
 
       // La escena vive en otra página: guardar estado y navegar
-      if (scene.url && scene.url !== currentPath()) {
+      if (scene.url && normPath(scene.url) !== currentPath()) {
         sessionStorage.setItem(TOUR_KEY, JSON.stringify({ elapsed: state.tourElapsed, paused: state.tourPaused }));
         clearTourTimers();
         location.href = scene.url;
@@ -225,7 +226,7 @@
       let acc = 0;
       fromElapsed = 0;
       for (const s of TOUR_SCENES) {
-        if (s.url === currentPath()) { fromElapsed = acc; break; }
+        if (normPath(s.url) === currentPath()) { fromElapsed = acc; break; }
         acc += s.duration;
       }
     }

@@ -36,7 +36,7 @@
             <h1 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Noticias y Operativos en Terreno</h1>
             <p class="text-slate-600 text-sm sm:text-base mt-1">Información clara, jerarquizada y cercana para los vecinos y vecinas de El Monte.</p>
           </div>
-          <a href="/contacto" class="inline-flex items-center gap-2 text-patria-blue font-bold text-sm hover:underline">
+          <a href="/contacto.html" class="inline-flex items-center gap-2 text-patria-blue font-bold text-sm hover:underline">
             <span>Suscribirse al boletín vecinal</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -116,7 +116,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span class="inline-flex items-center gap-2 bg-blue-100 text-patria-blue font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i> En vivo
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i> Desde nuestras redes
             </span>
             <h2 class="font-baloo text-3xl sm:text-4xl font-extrabold text-patria-blue">Lo último en Instagram</h2>
           </div>
@@ -125,7 +125,7 @@
             Seguir a @muni_elmonte <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
           </a>
         </div>
-        <!-- Pega aquí el código del widget de Instagram (o el contenedor de tu feed propio) -->
+        <!-- Se llena con /assets/js/instagram-feed.js (lista POSTS al inicio de ese archivo) -->
         <div id="instagram-feed" class="min-h-[300px]"></div>
       </div>
     </section>
@@ -134,6 +134,7 @@
   <script src="/assets/js/layout.js"></script>
   <script src="/assets/js/data.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/instagram-feed.js" defer></script>
 </body>
 
 </html>

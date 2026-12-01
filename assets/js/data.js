@@ -100,35 +100,35 @@ window.PORTAL_DATA = {
     tourScenes: [
         {
             sectionId: 'inicio',
-            url: '/',
+            url: '/index.html',
             label: 'Escena 1/5: Identidad',
             subtitle: '“¡Hola vecinos y profes! Bienvenidos al nuevo portal digital de El Monte, renovado con la identidad ‘Donde nace la patria’.”',
             duration: 9
         },
         {
             sectionId: 'tramites',
-            url: '/tramites',
+            url: '/tramites.html',
             label: 'Escena 2/5: Trámites',
             subtitle: '“Eliminamos la saturación visual: ahora los trámites de Permiso de Circulación, Salud CESFAM y FONDEVE están ordenados en un clic.”',
             duration: 9
         },
         {
             sectionId: 'ruta-patria',
-            url: '/ruta-patria',
+            url: '/ruta-patria.html',
             label: 'Escena 3/5: Ruta de la Patria',
             subtitle: '“¡(Re)Vive la Patria! Explora nuestro mapa patrimonial con la Casa de los Carrera, la Iglesia San Francisco y salidas pedagógicas.”',
             duration: 10
         },
         {
             sectionId: 'noticias',
-            url: '/noticias',
+            url: '/noticias.html',
             label: 'Escena 4/5: Actualidad',
             subtitle: '“Noticias comunales claras y unificadas: operativos Muni en tu Barrio, fondos vecinales y salud digital.”',
             duration: 8
         },
         {
             sectionId: 'contacto',
-            url: '/contacto',
+            url: '/contacto.html',
             label: 'Escena 5/5: Contacto y OIRS',
             subtitle: '“Y en el nuevo apartado de Contacto Ciudadano puedes escribirnos directamente, agendar tours o llamar a emergencias 24/7.”',
             duration: 9
