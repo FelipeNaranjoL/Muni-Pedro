@@ -1,3 +1,4 @@
+
 // Inyecta header, footer, modal y reproductor en TODAS las páginas.
 // Cada página debe tener <body data-page="inicio|tramites|ruta-patria|noticias|contacto">
 (() => {
@@ -5,10 +6,14 @@
   const NAV = [
     ['/index.html', 'Inicio', 'inicio'],
     ['/tramites.html', 'Trámites y Servicios', 'tramites'],
-    ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria'],
     ['/noticias.html', 'Noticias', 'noticias'],
     ['/contacto.html', 'Contacto', 'contacto']
   ];
+
+  // El footer sí conserva el enlace a Ruta de la Patria
+  const FOOTER_NAV = [...NAV];
+  FOOTER_NAV.splice(2, 0, ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria']);
+
   // Submenú "Municipalidad"
   const MUNI = [
     ['/autoridades.html', 'Autoridades', 'autoridades', 'fa-user-tie'],
@@ -18,8 +23,58 @@
 
   const logo = (c, cls) => `<svg class="${cls}" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Municipalidad de El Monte"><circle cx="172" cy="34" r="21" fill="#FFD500"/><path d="M56 54V42L70 34V22H65V18H70V11H74V18H79V22H74V34L88 42V50L106 58L136 42C142 39 148 40 153 44L165 53L177 48C182 46 187 47 192 50L224 64" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 27C69 25.3431 70.3431 24 72 24C73.6569 24 75 25.3431 75 27V32H69V27Z" fill="${c}"/><text x="24" y="84" fill="${c}" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="40" letter-spacing="-0.5">El Monte</text><path d="M52 94C95 85 140 87 185 95" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M156 91C182 86 205 87 226 92" stroke="#FFD500" stroke-width="4.5" stroke-linecap="round"/><line x1="28" y1="104" x2="44" y2="104" stroke="#FFD500" stroke-width="2.5" stroke-linecap="round"/><text x="130" y="107" text-anchor="middle" fill="${c}" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing="2.2">DONDE NACE LA PATRIA</text><line x1="216" y1="104" x2="232" y2="104" stroke="#FFD500" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 
+  // ---- LOGO OFICIAL ----------------------------------------------------------
+  // Archivo en /assets/img/logo/ (en el VPS mayúsculas y minúsculas importan).
+  // Si el archivo no carga, se muestra automáticamente el logo vectorial de respaldo.
+  const LOGO_SRC = '/assets/img/logo/Logotest.png';
+  const LOGO_FOOTER_SRC = '/assets/img/logo/Logotest.png';
+
+  // Tu PNG es un lienzo cuadrado con mucho margen transparente: el texto ocupa solo el centro.
+  // LOGO_TRIM recorta ese margen por CSS.
+  // Si recortas los márgenes del PNG en un editor, pon LOGO_TRIM = null.
+  const LOGO_TRIM = { l: 0.14, t: 0.28, w: 0.70, h: 0.395 };
+
+  const LOGO_H = 'h-14 sm:h-[4.25rem]';
+  const LOGO_HOVER = 'group-hover:scale-[1.15]';
+
+  // Footer: logo PNG sin placa blanca de fondo.
+  const LOGO_FOOTER_MODE = 'white';
+  const LOGO_FOOTER_H = 'h-20 sm:h-24';
+
+  window.__logoFb = (c, cls) => logo(c, cls);
+  const ONERR = "var w=this.closest('[data-logo]');w.outerHTML=window.__logoFb(w.dataset.fb,w.dataset.fbcls)";
+
+  const logoBox = (src, hCls, fb, extra = '') => {
+    const alt = 'Logo Municipalidad de El Monte';
+
+    if (!LOGO_TRIM) {
+      return `<img data-logo data-fb="${fb}" data-fbcls="${hCls} w-auto" src="${src}" alt="${alt}" class="${hCls} w-auto object-contain ${extra}" decoding="async" onerror="${ONERR}">`;
+    }
+
+    const { l, t, w, h } = LOGO_TRIM;
+    const pct = (n) => `${(n * 100).toFixed(2)}%`;
+
+    return `<span data-logo data-fb="${fb}" data-fbcls="${hCls} w-auto" class="relative inline-block shrink-0 overflow-hidden align-top ${hCls} ${extra}" style="aspect-ratio:${(w / h).toFixed(3)}"><img src="${src}" alt="${alt}" decoding="async" draggable="false" style="position:absolute;max-width:none;width:${pct(1 / w)};left:-${pct(l / w)};top:-${pct(t / h)}" onerror="${ONERR}"></span>`;
+  };
+
+  // Ambos identificadores se muestran juntos: el logo oficial (archivo) y
+  // el logo institucional El Monte (SVG generado directamente por código).
+  const logoHeader = `<span class="inline-flex items-center gap-3 sm:gap-4">${logoBox(LOGO_SRC, LOGO_H, '#0039A6', `origin-left transition-transform duration-300 ${LOGO_HOVER}`)}<span class="h-10 sm:h-12 w-px bg-slate-200" aria-hidden="true"></span>${logo('#0039A6', 'h-12 sm:h-14 w-auto')}</span>`;
+
+  const footerSrc = LOGO_FOOTER_SRC || LOGO_SRC;
+
+  // CAMBIO: se elimina el contenedor blanco que rodeaba al PNG.
+  const footerImageLogo = logoBox(
+    footerSrc,
+    LOGO_FOOTER_H,
+    '#FFFFFF'
+  );
+
+  const logoFooter = `<div class="flex flex-wrap items-center gap-4 sm:gap-5">${footerImageLogo}<span class="hidden sm:block h-16 w-px bg-white/30" aria-hidden="true"></span>${logo('#FFFFFF', 'h-16 sm:h-20 w-auto')}</div>`;
+
   const deskLink = ([href, label, key]) =>
     `<a href="${href}" ${page === key ? 'aria-current="page"' : ''} class="transition ${page === key ? 'text-patria-blue border-b-2 border-patria-yellow pb-1' : 'hover:text-patria-blue'}">${label}</a>`;
+
   const mobLink = ([href, label, key]) =>
     `<a href="${href}" data-close-menu ${page === key ? 'aria-current="page"' : ''} class="block px-4 py-2.5 rounded-xl font-semibold ${page === key ? 'bg-blue-50 text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}">${label}</a>`;
 
@@ -31,10 +86,12 @@
       </div>
     </div>
   </div>`;
+
   const mobMuni = `<details ${muniActive ? 'open' : ''} class="group rounded-xl ${muniActive ? 'bg-blue-50' : ''}">
     <summary class="flex items-center justify-between px-4 py-2.5 rounded-xl font-semibold cursor-pointer list-none [&::-webkit-details-marker]:hidden ${muniActive ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}">Municipalidad <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i></summary>
     <div class="pl-4 pb-1 space-y-1">${MUNI.map(([h, l, k, ic]) => `<a href="${h}" data-close-menu ${page === k ? 'aria-current="page"' : ''} class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold ${page === k ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}"><i class="fa-solid ${ic} text-patria-blue w-4" aria-hidden="true"></i>${l}</a>`).join('')}</div>
   </details>`;
+
   const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
   const mobNav = [mobLink(NAV[0]), mobMuni, ...NAV.slice(1).map(mobLink)].join('');
 
@@ -55,7 +112,7 @@
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <a href="/index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio Municipalidad de El Monte">${logo('#0039A6', 'h-14 w-auto transition-transform duration-300 group-hover:scale-105')}</a>
+    <a href="/ruta-patria.html" class="flex items-center group focus:outline-none -ml-2 sm:-ml-3 lg:-ml-4" aria-label="Municipalidad de El Monte: ir a Ruta de la Patria">${logoHeader}</a>
     <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-slate-700">${deskNav}</nav>
     <div class="flex items-center gap-2.5">
       <button type="button" data-action="start-tour" id="nav-tour-btn" class="inline-flex items-center gap-2 bg-patria-yellow hover:bg-yellow-400 text-patria-blue font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-yellow-glow transition transform hover:-translate-y-0.5 cursor-pointer">
@@ -71,10 +128,10 @@
 <footer class="bg-patria-blue text-white pt-14 pb-24 border-t-4 border-patria-yellow">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
-      <div class="md:col-span-5 space-y-4">${logo('#FFFFFF', 'h-16 w-auto')}
+      <div class="md:col-span-5 space-y-4">${logoFooter}
         <p class="text-blue-100 text-xs sm:text-sm max-w-sm leading-relaxed">Ilustre Municipalidad de El Monte. Uniendo patrimonio histórico, cercanía comunitaria y gestión digital moderna al servicio de nuestros vecinos.</p></div>
       <div class="md:col-span-3 space-y-2.5 text-sm"><h5 class="font-baloo text-lg font-bold text-patria-yellow">Navegación</h5>
-        <ul class="space-y-2 text-blue-100 text-xs sm:text-sm">${NAV.map(([h, l]) => `<li><a href="${h}" class="hover:text-white transition">${l}</a></li>`).join('')}
+        <ul class="space-y-2 text-blue-100 text-xs sm:text-sm">${FOOTER_NAV.map(([h, l]) => `<li><a href="${h}" class="hover:text-white transition">${l}</a></li>`).join('')}
         <li><a href="/ruta-patria.html#salidas-pedagogicas" class="hover:text-white transition">Salidas Pedagógicas</a></li>
         ${MUNI.map(([h, l]) => `<li><a href="${h}" class="hover:text-white transition">${l}</a></li>`).join('')}</ul></div>
       <div class="md:col-span-4 space-y-2.5 text-sm"><h5 class="font-baloo text-lg font-bold text-patria-yellow">Transparencia y Normativa</h5>
