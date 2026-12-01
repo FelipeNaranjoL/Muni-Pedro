@@ -3,16 +3,16 @@
 // Cada página debe tener <body data-page="inicio|tramites|ruta-patria|noticias|contacto">
 (() => {
   const page = document.body.dataset.page || 'inicio';
-  const NAV = [
-    ['/index.html', 'Inicio', 'inicio'],
-    ['/tramites.html', 'Trámites y Servicios', 'tramites'],
-    ['/noticias.html', 'Noticias', 'noticias'],
-    ['/contacto.html', 'Contacto', 'contacto']
-  ];
+const NAV = [
+  ['/index.html', 'Inicio', 'inicio'],
+  ['/tramites.html', 'Trámites y Servicios', 'tramites'],
+  ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria'],
+  ['/noticias.html', 'Noticias', 'noticias'],
+  ['/contacto.html', 'Contacto', 'contacto']
+];
 
   // El footer sí conserva el enlace a Ruta de la Patria
   const FOOTER_NAV = [...NAV];
-  FOOTER_NAV.splice(2, 0, ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria']);
 
   // Submenú "Municipalidad"
   const MUNI = [
@@ -92,7 +92,7 @@
     <div class="pl-4 pb-1 space-y-1">${MUNI.map(([h, l, k, ic]) => `<a href="${h}" data-close-menu ${page === k ? 'aria-current="page"' : ''} class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold ${page === k ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}"><i class="fa-solid ${ic} text-patria-blue w-4" aria-hidden="true"></i>${l}</a>`).join('')}</div>
   </details>`;
 
-  const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
+const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
   const mobNav = [mobLink(NAV[0]), mobMuni, ...NAV.slice(1).map(mobLink)].join('');
 
   const header = `
@@ -112,8 +112,9 @@
     </div>
   </div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <a href="/ruta-patria.html" class="flex items-center group focus:outline-none -ml-2 sm:-ml-3 lg:-ml-4" aria-label="Municipalidad de El Monte: ir a Ruta de la Patria">${logoHeader}</a>
-    <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-slate-700">${deskNav}</nav>
+<div class="flex items-center -ml-2 sm:-ml-3 lg:-ml-4" aria-label="Municipalidad de El Monte">
+  ${logoHeader}
+</div>    <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-slate-700">${deskNav}</nav>
     <div class="flex items-center gap-2.5">
       <button type="button" data-action="start-tour" id="nav-tour-btn" class="inline-flex items-center gap-2 bg-patria-yellow hover:bg-yellow-400 text-patria-blue font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-yellow-glow transition transform hover:-translate-y-0.5 cursor-pointer">
         <span class="w-6 h-6 rounded-full bg-patria-blue text-white flex items-center justify-center text-[10px]"><i class="fa-solid fa-play ml-0.5" aria-hidden="true"></i></span><span class="hidden sm:inline lg:hidden xl:inline">Recorrido en Video</span>
