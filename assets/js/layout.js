@@ -3,13 +3,13 @@
 // Cada página debe tener <body data-page="inicio|tramites|ruta-patria|noticias|contacto">
 (() => {
   const page = document.body.dataset.page || 'inicio';
-const NAV = [
-  ['/index.html', 'Inicio', 'inicio'],
-  ['/tramites.html', 'Trámites y Servicios', 'tramites'],
-  ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria'],
-  ['/noticias.html', 'Noticias', 'noticias'],
-  ['/contacto.html', 'Contacto', 'contacto']
-];
+  const NAV = [
+    ['/index.html', 'Inicio', 'inicio'],
+    ['/tramites.html', 'Trámites y Servicios', 'tramites'],
+    ['/ruta-patria.html', 'Ruta de la Patria', 'ruta-patria'],
+    ['/noticias.html', 'Noticias', 'noticias'],
+    ['/contacto.html', 'Contacto', 'contacto']
+  ];
 
   // El footer sí conserva el enlace a Ruta de la Patria
   const FOOTER_NAV = [...NAV];
@@ -59,8 +59,7 @@ const NAV = [
 
   // Ambos identificadores se muestran juntos: el logo oficial (archivo) y
   // el logo institucional El Monte (SVG generado directamente por código).
-  const logoHeader = `<span class="inline-flex items-center gap-3 sm:gap-4">${logoBox(LOGO_SRC, LOGO_H, '#0039A6', `origin-left transition-transform duration-300 ${LOGO_HOVER}`)}<span class="h-10 sm:h-12 w-px bg-slate-200" aria-hidden="true"></span>${logo('#0039A6', 'h-12 sm:h-14 w-auto')}</span>`;
-
+  const logoHeader = logo('#0039A6', 'h-12 sm:h-14 w-auto');
   const footerSrc = LOGO_FOOTER_SRC || LOGO_SRC;
 
   // CAMBIO: se elimina el contenedor blanco que rodeaba al PNG.
@@ -70,8 +69,7 @@ const NAV = [
     '#FFFFFF'
   );
 
-  const logoFooter = `<div class="flex flex-wrap items-center gap-4 sm:gap-5">${footerImageLogo}<span class="hidden sm:block h-16 w-px bg-white/30" aria-hidden="true"></span>${logo('#FFFFFF', 'h-16 sm:h-20 w-auto')}</div>`;
-
+  const logoFooter = `<div class="flex flex-wrap items-center">${logo('#FFFFFF', 'h-16 sm:h-20 w-auto')}</div>`;
   const deskLink = ([href, label, key]) =>
     `<a href="${href}" ${page === key ? 'aria-current="page"' : ''} class="transition ${page === key ? 'text-patria-blue border-b-2 border-patria-yellow pb-1' : 'hover:text-patria-blue'}">${label}</a>`;
 
@@ -92,7 +90,7 @@ const NAV = [
     <div class="pl-4 pb-1 space-y-1">${MUNI.map(([h, l, k, ic]) => `<a href="${h}" data-close-menu ${page === k ? 'aria-current="page"' : ''} class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold ${page === k ? 'text-patria-blue' : 'text-slate-700 hover:bg-blue-50 hover:text-patria-blue'}"><i class="fa-solid ${ic} text-patria-blue w-4" aria-hidden="true"></i>${l}</a>`).join('')}</div>
   </details>`;
 
-const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
+  const deskNav = [deskLink(NAV[0]), deskMuni, ...NAV.slice(1).map(deskLink)].join('');
   const mobNav = [mobLink(NAV[0]), mobMuni, ...NAV.slice(1).map(mobLink)].join('');
 
   const header = `
